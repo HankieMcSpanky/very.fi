@@ -1,0 +1,536 @@
+:root {
+  color-scheme: dark light;
+  --veryfi-bg: #0f172a;
+  --veryfi-panel: rgba(15, 23, 42, 0.78);
+  --veryfi-card: rgba(15, 23, 42, 0.55);
+  --veryfi-border: rgba(148, 163, 184, 0.18);
+  --veryfi-text: #e2e8f0;
+  --veryfi-muted: #94a3b8;
+  --veryfi-accent: #38bdf8;
+  --veryfi-positive: #22c55e;
+  --veryfi-negative: #f87171;
+  --veryfi-neutral: #facc15;
+  --veryfi-clarify: #818cf8;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--veryfi-bg);
+  color: var(--veryfi-text);
+}
+
+.veryfi-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 16px;
+  background: var(--veryfi-panel);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.veryfi-brand h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.veryfi-subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--veryfi-muted);
+}
+
+.veryfi-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.veryfi-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--veryfi-muted);
+}
+
+#refresh {
+  padding: 6px 14px;
+  font-size: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: transparent;
+  color: var(--veryfi-text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+#refresh:hover {
+  border-color: var(--veryfi-accent);
+  color: var(--veryfi-accent);
+}
+
+.veryfi-search {
+  padding: 14px 22px 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  background: rgba(15, 23, 42, 0.45);
+}
+
+#search-form {
+  display: flex;
+  gap: 10px;
+}
+
+#search-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.3);
+  color: var(--veryfi-text);
+  font-size: 13px;
+}
+
+#search-input:focus {
+  outline: none;
+  border-color: var(--veryfi-accent);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+}
+
+#search-submit {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--veryfi-accent);
+  color: #0f172a;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+#search-submit[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.veryfi-search-hint {
+  margin: 10px 0 6px;
+  font-size: 11px;
+  color: var(--veryfi-muted);
+}
+
+.veryfi-status {
+  min-height: 18px;
+  font-size: 11px;
+  color: var(--veryfi-muted);
+}
+
+.veryfi-status[data-tone="success"] {
+  color: var(--veryfi-positive);
+}
+
+.veryfi-status[data-tone="error"] {
+  color: var(--veryfi-negative);
+}
+
+.veryfi-status[data-tone="pending"] {
+  color: var(--veryfi-accent);
+}
+
+.veryfi-content {
+  padding: 18px 22px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: calc(100vh - 210px);
+  overflow-y: auto;
+}
+
+.veryfi-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.veryfi-group-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.veryfi-group h2 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.veryfi-count {
+  font-size: 12px;
+  color: var(--veryfi-muted);
+}
+
+.veryfi-group-empty {
+  padding: 12px 0;
+}
+
+.veryfi-empty,
+.veryfi-empty-global {
+  font-size: 12px;
+  color: var(--veryfi-muted);
+  margin: 0;
+}
+
+.veryfi-card {
+  border-radius: 16px;
+  background: var(--veryfi-card);
+  border: 1px solid var(--veryfi-border);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.veryfi-card:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  transform: translateY(-2px);
+}
+
+.veryfi-card[data-tone="positive"] {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.veryfi-card[data-tone="negative"] {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.veryfi-card[data-tone="clarify"] {
+  border-color: rgba(129, 140, 248, 0.35);
+}
+
+.veryfi-card-headline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.veryfi-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: rgba(148, 163, 184, 0.18);
+  color: var(--veryfi-text);
+}
+
+.veryfi-pill[data-tone="positive"] {
+  background: rgba(34, 197, 94, 0.18);
+  color: var(--veryfi-positive);
+}
+
+.veryfi-pill[data-tone="negative"] {
+  background: rgba(248, 113, 113, 0.2);
+  color: var(--veryfi-negative);
+}
+
+.veryfi-pill[data-tone="neutral"] {
+  background: rgba(250, 204, 21, 0.2);
+  color: var(--veryfi-neutral);
+}
+
+.veryfi-pill[data-tone="clarify"] {
+  background: rgba(129, 140, 248, 0.2);
+  color: var(--veryfi-clarify);
+}
+
+.veryfi-pill[data-tone="pending"] {
+  background: rgba(148, 163, 184, 0.18);
+  color: var(--veryfi-muted);
+}
+
+.veryfi-confidence-label {
+  font-size: 11px;
+  color: var(--veryfi-muted);
+}
+
+.veryfi-claim-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.veryfi-judge {
+  margin: 0;
+  font-size: 12px;
+  color: var(--veryfi-muted);
+}
+
+.veryfi-insights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.veryfi-insight {
+  background: rgba(45, 55, 72, 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.veryfi-insight h3 {
+  margin: 0 0 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--veryfi-muted);
+}
+
+.veryfi-insight p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.veryfi-sources h3 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--veryfi-muted);
+}
+
+.veryfi-source-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.veryfi-source-item a {
+  color: var(--veryfi-accent);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.veryfi-source-item a:hover {
+  text-decoration: underline;
+}
+
+.veryfi-source-meta {
+  display: block;
+  font-size: 10px;
+  color: var(--veryfi-muted);
+}
+
+.veryfi-qualifiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.veryfi-chip {
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: var(--veryfi-muted);
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.veryfi-confidence-bar {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+}
+
+.veryfi-confidence-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.3), rgba(56, 189, 248, 0.8));
+  transition: width 0.4s ease, background 0.2s ease;
+}
+
+.veryfi-confidence-fill[data-tone="positive"] {
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.35), rgba(34, 197, 94, 0.85));
+}
+
+.veryfi-confidence-fill[data-tone="negative"] {
+  background: linear-gradient(90deg, rgba(248, 113, 113, 0.35), rgba(248, 113, 113, 0.85));
+}
+
+.veryfi-confidence-fill[data-tone="neutral"] {
+  background: linear-gradient(90deg, rgba(250, 204, 21, 0.35), rgba(250, 204, 21, 0.85));
+}
+
+.veryfi-confidence-fill[data-tone="clarify"] {
+  background: linear-gradient(90deg, rgba(129, 140, 248, 0.35), rgba(129, 140, 248, 0.85));
+}
+:root {
+  color-scheme: dark light;
+  --bg: #0f172a;
+  --fg: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --positive: #22c55e;
+  --negative: #f87171;
+  --mixed: #facc15;
+  --pending: #a1a1aa;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.veryfi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(16px);
+}
+
+.veryfi-header h1 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.veryfi-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#refresh {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: var(--fg);
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#refresh:hover {
+  border-color: var(--accent);
+}
+
+.veryfi-content {
+  padding: 16px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
+}
+
+.veryfi-empty {
+  color: var(--muted);
+  text-align: center;
+  margin-top: 40px;
+}
+
+.veryfi-claim {
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.veryfi-claim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.veryfi-claim-time {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.veryfi-claim-text {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.veryfi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.veryfi-pill svg {
+  width: 14px;
+  height: 14px;
+}
+
+.veryfi-pill[data-tone="positive"] {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--positive);
+}
+
+.veryfi-pill[data-tone="negative"] {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--negative);
+}
+
+.veryfi-pill[data-tone="mixed"] {
+  background: rgba(250, 204, 21, 0.15);
+  color: var(--mixed);
+}
+
+.veryfi-pill[data-tone="pending"] {
+  background: rgba(161, 161, 170, 0.15);
+  color: var(--pending);
+}
+
+.veryfi-rationale {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.veryfi-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.veryfi-source {
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.veryfi-empty-state {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 24px;
+}

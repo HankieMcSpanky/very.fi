@@ -1,0 +1,168 @@
+:root {
+  --veryfi-positive: #16a34a;
+  --veryfi-negative: #dc2626;
+  --veryfi-neutral: #f59e0b;
+  --veryfi-clarify: #6366f1;
+  --veryfi-pending: #6b7280;
+  --veryfi-bg: rgba(15, 23, 42, 0.08);
+}
+
+.veryfi-claim-fragment {
+  position: relative;
+  border-radius: 6px;
+  padding: 0.05em 0.25em;
+  margin: 0 0.05em;
+  background: linear-gradient(120deg, rgba(56, 189, 248, 0.2), rgba(255, 255, 255, 0));
+  border-bottom: 2px solid rgba(56, 189, 248, 0.45);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  box-decoration-break: clone;
+}
+
+.veryfi-claim-fragment::after {
+  content: attr(data-veryfi-symbol);
+  position: absolute;
+  right: -0.55em;
+  bottom: -0.65em;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72em;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
+  pointer-events: none;
+}
+
+.veryfi-claim-fragment:hover,
+.veryfi-claim-fragment:focus-visible {
+  background: linear-gradient(120deg, rgba(59, 130, 246, 0.25), rgba(56, 189, 248, 0.1));
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  outline: none;
+}
+
+.veryfi-claim-fragment[data-veryfi-tone="positive"] {
+  background: linear-gradient(120deg, rgba(34, 197, 94, 0.2), rgba(255, 255, 255, 0));
+  border-color: rgba(34, 197, 94, 0.55);
+}
+
+.veryfi-claim-fragment[data-veryfi-tone="positive"]::after {
+  background: var(--veryfi-positive);
+}
+
+.veryfi-claim-fragment[data-veryfi-tone="negative"] {
+  background: linear-gradient(120deg, rgba(248, 113, 113, 0.22), rgba(255, 255, 255, 0));
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+.veryfi-claim-fragment[data-veryfi-tone="negative"]::after {
+  background: var(--veryfi-negative);
+}
+
+.veryfi-claim-fragment[data-veryfi-tone="neutral"] {
+  background: linear-gradient(120deg, rgba(250, 204, 21, 0.25), rgba(255, 255, 255, 0));
+  border-color: rgba(250, 204, 21, 0.55);
+}
+
+.veryfi-claim-fragment[data-veryfi-tone="neutral"]::after {
+  background: var(--veryfi-neutral);
+}
+
+.veryfi-claim-fragment[data-veryfi-tone="clarify"] {
+  background: linear-gradient(120deg, rgba(99, 102, 241, 0.24), rgba(255, 255, 255, 0));
+  border-color: rgba(99, 102, 241, 0.55);
+}
+
+.veryfi-claim-fragment[data-veryfi-tone="clarify"]::after {
+  background: var(--veryfi-clarify);
+}
+
+.veryfi-claim-fragment[data-veryfi-tone="pending"] {
+  background: linear-gradient(120deg, rgba(148, 163, 184, 0.2), rgba(255, 255, 255, 0));
+  border-color: rgba(148, 163, 184, 0.5);
+}
+
+.veryfi-claim-fragment[data-veryfi-tone="pending"]::after {
+  background: var(--veryfi-pending);
+}
+
+.veryfi-claim-selection {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+.veryfi-claim-focus {
+  animation: veryfi-pulse 1.3s ease;
+}
+
+@keyframes veryfi-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 22px rgba(59, 130, 246, 0);
+  }
+}
+#veryfi-overlay {
+  position: fixed;
+  right: 24px;
+  bottom: 120px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 14px;
+  background: rgba(12, 18, 28, 0.9);
+  color: #f8f9fb;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  z-index: 2147483647;
+  transition: opacity 0.2s ease;
+}
+
+#veryfi-overlay[data-visible="false"] {
+  pointer-events: none;
+  opacity: 0;
+}
+
+#veryfi-overlay[data-visible="true"] {
+  opacity: 1;
+}
+
+.veryfi-overlay-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#veryfi-overlay[data-tone="positive"] .veryfi-overlay-badge {
+  background: #1bbf72;
+}
+
+#veryfi-overlay[data-tone="negative"] .veryfi-overlay-badge {
+  background: #ff4d4f;
+}
+
+#veryfi-overlay[data-tone="mixed"] .veryfi-overlay-badge {
+  background: #f5a623;
+}
+
+#veryfi-overlay[data-tone="pending"] .veryfi-overlay-badge {
+  background: #6c7a89;
+}
+
+.veryfi-overlay-label {
+  font-weight: 600;
+}
